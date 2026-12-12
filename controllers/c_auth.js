@@ -33,12 +33,25 @@ module.exports =
 
             // jika password benar, maka arahkan ke halaman dashboard
             if (passwordCocok) {
+                req.session.user = username_exist
                 res.redirect('/dashboard')
             } else {
                 // jika password salah, maka kembalikan ke login & kirim responnya
                 let isi_pesan = `password salah`
                 res.redirect(`/auth/login?notif=${isi_pesan}`)
             }
+        }
+    },
+
+
+
+    cek_login: function(req, res, next) {
+        if (req.session.user) {
+            next()
+        } else {
+            // lempar ke halaman login
+            let pesan = `Sesi anda habis! silakan login dulu`
+            res.redirect(`/auth/login?notif=${pesan}`)
         }
     },
 
