@@ -37,6 +37,7 @@ app.get('/dashboard', cekLogin, c_dashboard.halaman_utama)
 app.get('/produk', cekLogin, c_produk.halaman_utama)
 app.get('/produk/tambah', cekLogin, c_produk.form_tambah)
 app.post('/produk/proses-insert', cekLogin, c_produk.proses_insert)
+app.get('/produk/detail/:id', cekLogin, c_produk.halaman_detail)
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`)

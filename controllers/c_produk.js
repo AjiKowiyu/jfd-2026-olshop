@@ -87,4 +87,14 @@ module.exports =
         }
     },
 
+
+
+    halaman_detail: async (req, res) => {
+        res.render('produk/detail', {
+            req: req,
+            produk: await m_master_produk.getOne(req),
+            moment: moment,
+        })
+    },
+
 }
