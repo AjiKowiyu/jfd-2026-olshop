@@ -7,4 +7,12 @@ module.exports =
         })
     },
 
+
+
+    form_tambah: (req, res) => {
+        res.render('produk/form-tambah', {
+            req: req,
+        })
+    },
+
 }
