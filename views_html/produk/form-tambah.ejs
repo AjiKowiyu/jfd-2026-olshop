@@ -4,7 +4,7 @@
     <h1>Buat produk</h1>
     <hr>
     <br>
-    <form action="/olshop/produk/proses-insert" method="post">
+    <form action="/produk/proses-insert" method="post">
         <div class="row">
             <div class="col-lg-6">
                 <div class="mb-3">
@@ -21,11 +21,11 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">kategori</label>
-                    <select name="form_katgori" class="form-control">
+                    <select name="form_kategori" class="form-control">
                         <option value="" selected>--pilih--</option>
-                        <option value="">kategori a</option>
-                        <option value="">kategori b</option>
-                        <option value="">kategori c</option>
+                        <% for( let i = 0; i < kategori.length; i++ ) { %>
+                            <option value="<%= kategori[i].id %>"><%= kategori[i].nama %></option>
+                        <% } %>
                     </select>
                 </div>
             </div>
