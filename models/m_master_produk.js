@@ -4,9 +4,21 @@ moment.locale('id')
 const mysql = require('mysql2')
 let configdb = require('../config/database')
 let eksekusi = configdb.eksekusi
+let table = 'master_produk'
 
 module.exports = 
 {
+    getAll: function() {
+        let syntaxSQL = mysql.format(
+            `SELECT
+                p.*, k.nama as kategori_nama 
+            FROM ${table} as p
+            LEFT JOIN master_produk_kategori as k ON k.id = p.kategori_id;`
+        )
+        return eksekusi(syntaxSQL)
+    },
+
+
     insert: function(req) {
         let sqlData = {
             nama            : req.body.form_nama,
@@ -25,7 +37,7 @@ module.exports =
         }
 
         let syntaxSQL = mysql.format(
-            `INSERT INTO master_produk SET ?;`,
+            `INSERT INTO ${table} SET ?;`,
             [sqlData]
         )
         return eksekusi(syntaxSQL)

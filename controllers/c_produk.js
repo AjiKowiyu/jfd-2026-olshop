@@ -4,9 +4,10 @@ let m_produk_kategori = require('../models/m_master_produk_kategori')
 module.exports =
 {
 
-    halaman_utama: (req, res) => {
+    halaman_utama: async (req, res) => {
         res.render('produk/index', {
             req: req,
+            produk: await m_master_produk.getAll(),
         })
     },
 
